@@ -1,0 +1,151 @@
+time="2026-12-17T20:54:43-05:00" level=warning msg="/home/kali/Desktop/AppSec/lab07/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Image lab07-vulnerable-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 572B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 978B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 1.7s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B 0.0s done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 187B 0.0s done
+#6 DONE 0.2s
+
+#7 [1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#7 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#7 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.3s done
+#7 DONE 0.3s
+
+#8 [6/7] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [2/7] WORKDIR /app
+#9 CACHED
+
+#10 [3/7] RUN apt-get update &&     apt-get install -y --no-install-recommends         build-essential         iputils-ping         libjpeg-dev zlib1g-dev         libxml2-dev libxslt1-dev &&     rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [4/7] RUN groupadd --gid 10001 app     && useradd --uid 10001 --gid 10001 --no-create-home         --shell /usr/sbin/nologin app     && chown 10001:10001 /app
+#11 CACHED
+
+#12 [5/7] COPY requirements.txt /app/requirements.txt
+#12 CACHED
+
+#13 [7/7] COPY --chown=10001:10001 . /app
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers 0.0s done
+#14 exporting manifest sha256:72eb5f3202cd7f778a2cd9d44d1b52fa955f7e049e9d7b27dc113441976011a6 0.0s done
+#14 exporting config sha256:2181fca07b93c0c45ce5b369dbfdb322f15fc916ddd801d95a044c8424bb2abf
+#14 exporting config sha256:2181fca07b93c0c45ce5b369dbfdb322f15fc916ddd801d95a044c8424bb2abf 0.0s done
+#14 exporting attestation manifest sha256:58ad099a60e3c8f55a68690d92f069bda72837784e0c1960c0b275f5acc8b311
+#14 exporting attestation manifest sha256:58ad099a60e3c8f55a68690d92f069bda72837784e0c1960c0b275f5acc8b311 0.2s done
+#14 exporting manifest list sha256:4164e5c0c6228bb1a077110199a657ed376f78bffa7788134f66168bcda7f090
+#14 exporting manifest list sha256:4164e5c0c6228bb1a077110199a657ed376f78bffa7788134f66168bcda7f090 0.2s done
+#14 naming to docker.io/library/lab07-vulnerable-app:latest
+#14 naming to docker.io/library/lab07-vulnerable-app:latest 0.0s done
+#14 unpacking to docker.io/library/lab07-vulnerable-app:latest 0.1s done
+#14 DONE 0.9s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image lab07-vulnerable-app Built 
+ Container lab07-vulnerable-app-1 Running 
+time="2026-12-17T20:54:49-05:00" level=warning msg="/home/kali/Desktop/AppSec/lab07/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+NAME                     IMAGE                                                                     COMMAND                  SERVICE          CREATED         STATUS                   PORTS
+lab07-vulnerable-app-1   sha256:045e300644e2c2faf1f135f49315aa3429f2e9aaa2bd091789846748e1032651   "gunicorn --bind 0.0…"   vulnerable-app   9 minutes ago   Up 8 minutes (healthy)   127.0.0.1:8080->8080/tcp
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 5 files tracked by git with 17 Code rules:
+                                                                                                                        
+  Language   Rules   Files          Origin   Rules                                                                      
+ ──────────────────────────        ────────────────                                                                     
+  python        13       1          Custom      17                                                                      
+  yaml           4       1                                                                                              
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 17
+ • Targets scanned: 2
+ • Parsed lines: ~100.0%
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 17 rules on 2 files: 0 findings.
+If Semgrep missed a finding, please send us feedback to let us know!
+See https://semgrep.dev/docs/reporting-false-negatives/
+[INFO] 
+
+Dependency-Check is an open source tool performing a best effort analysis of 3rd party dependencies; false positives and false negatives may exist in the analysis performed by the tool. Use of the tool and the reporting provided constitutes acceptance for use in an AS IS condition, and there are NO warranties, implied or otherwise, with regard to the analysis or its use. Any use of the tool and the reporting provided is at the user's risk. In no event shall the copyright holder or OWASP be held liable for any damages whatsoever arising out of or in connection with the use of this tool, the analysis performed, or the resulting report.
+
+
+   About ODC: https://jeremylong.github.io/DependencyCheck/general/internals.html
+   False Positives: https://jeremylong.github.io/DependencyCheck/general/suppression.html
+
+💖 Sponsor: https://github.com/sponsors/jeremylong
+
+
+[INFO] Analysis Started
+[INFO] Finished Archive Analyzer (1 seconds)
+[INFO] Finished File Name Analyzer (0 seconds)
+[INFO] Finished Jar Analyzer (0 seconds)
+[INFO] Finished Central Analyzer (125 seconds)
+[INFO] Finished Python Package Analyzer (0 seconds)
+[INFO] Finished pip Analyzer (0 seconds)
+[INFO] Finished Dependency Merging Analyzer (0 seconds)
+[INFO] Finished Hint Analyzer (0 seconds)
+[INFO] Finished Version Filter Analyzer (0 seconds)
+WARNING: A restricted method in java.lang.foreign.Linker has been called
+WARNING: java.lang.foreign.Linker::downcallHandle has been called by org.apache.lucene.store.PosixNativeAccess in an unnamed module (file:/opt/dependency-check/lib/lucene-core-9.12.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Dec 17, 2026 8:57:17 PM org.apache.lucene.store.MemorySegmentIndexInputProvider <init>
+INFO: Using MemorySegmentIndexInput and native madvise support with Java 21 or later; to disable start with -Dorg.apache.lucene.store.MMapDirectory.enableMemorySegments=false
+Dec 17, 2026 8:57:17 PM org.apache.lucene.internal.vectorization.VectorizationProvider lookup
+WARNING: You are running with Java 23 or later. To make full use of the Vector API, please update Apache Lucene.
+[INFO] Created CPE Index (4 seconds)
+[INFO] Finished NPM CPE Analyzer (5 seconds)
+[INFO] Created CPE Index (4 seconds)
+[INFO] Finished CPE Analyzer (8 seconds)
+[INFO] Finished False Positive Analyzer (0 seconds)
+[INFO] Finished NVD CVE Analyzer (0 seconds)
+[INFO] Finished Vulnerability Suppression Analyzer (0 seconds)
+[INFO] Finished Known Exploited Vulnerability Analyzer (0 seconds)
+[INFO] Finished Dependency Bundling Analyzer (0 seconds)
+[INFO] Finished Unused Suppression Rule Analyzer (0 seconds)
+[INFO] Analysis Complete (142 seconds)
+[INFO] Writing HTML report to: /home/kali/Desktop/AppSec/lab07/sca/dependency-check-report/dependency-check-report.html
+[INFO] Writing JSON report to: /home/kali/Desktop/AppSec/lab07/sca/dependency-check-report/dependency-check-report.json
+{
+  "semgrep_findings": 0,
+  "checkov_failed": 0,
+  "sca_dependencies": 30,
+  "sca_findings": 76,
+  "sca_unique_vulnerabilities": 76,
+  "output": "/home/kali/Desktop/AppSec/lab07/sca/unified-reports"
+}
+PASS: no SAST findings; SCA findings are present; reports contain analyzed files/dependencies
+Reports: sca/unified-reports/

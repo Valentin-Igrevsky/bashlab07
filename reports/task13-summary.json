@@ -1,0 +1,19 @@
+{
+  "semgrep_findings": 0,
+  "semgrep_errors": 0,
+  "semgrep_scanned": [
+    "vulnerable-app/app.py",
+    "vulnerable-app/config.yaml"
+  ],
+  "checkov": {
+    "passed": 70,
+    "failed": 0,
+    "skipped": 0,
+    "parsing_errors": 0,
+    "resource_count": 1,
+    "checkov_version": "3.4.15"
+  },
+  "sca_dependencies": 30,
+  "sca_findings": 76,
+  "sca_unique_cves": 76
+}

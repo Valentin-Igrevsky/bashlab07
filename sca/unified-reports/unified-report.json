@@ -1,205 +1,25 @@
 {
-  "timestamp": "2026-12-17T17:22:44.667746",
+  "timestamp": "2026-12-18T01:57:31.651653+00:00",
   "semgrep": {
-    "findings_count": 5,
-    "results": [
-      {
-        "check_id": "sast.py-info-version-disclosure",
-        "path": "vulnerable-app/app.py",
-        "start": {
-          "line": 26,
-          "col": 5,
-          "offset": 385
-        },
-        "end": {
-          "line": 26,
-          "col": 39,
-          "offset": 419
-        },
-        "extra": {
-          "message": "\u0420\u0430\u0441\u043a\u0440\u044b\u0442\u0438\u0435 \u0432\u0435\u0440\u0441\u0438\u0438 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f \u0432 \u043e\u0442\u0432\u0435\u0442\u0435.",
-          "metadata": {},
-          "severity": "LOW",
-          "fingerprint": "requires login",
-          "lines": "requires login",
-          "validation_state": "NO_VALIDATOR",
-          "engine_kind": "OSS"
-        }
-      },
-      {
-        "check_id": "sast.py-os-system-rce",
-        "path": "vulnerable-app/app.py",
-        "start": {
-          "line": 52,
-          "col": 5,
-          "offset": 1051
-        },
-        "end": {
-          "line": 52,
-          "col": 19,
-          "offset": 1065
-        },
-        "extra": {
-          "message": "RCE \u0447\u0435\u0440\u0435\u0437 os.system \u0441 \u0434\u0430\u043d\u043d\u044b\u043c\u0438 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f.",
-          "metadata": {},
-          "severity": "CRITICAL",
-          "fingerprint": "requires login",
-          "lines": "requires login",
-          "validation_state": "NO_VALIDATOR",
-          "engine_kind": "OSS"
-        }
-      },
-      {
-        "check_id": "sast.py-arbitrary-file-read",
-        "path": "vulnerable-app/app.py",
-        "start": {
-          "line": 68,
-          "col": 14,
-          "offset": 1434
-        },
-        "end": {
-          "line": 68,
-          "col": 29,
-          "offset": 1449
-        },
-        "extra": {
-          "message": "\u0427\u0442\u0435\u043d\u0438\u0435 \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u043b\u044c\u043d\u043e\u0433\u043e \u0444\u0430\u0439\u043b\u0430 \u043f\u043e \u043f\u0443\u0442\u0438 \u0438\u0437 \u0437\u0430\u043f\u0440\u043e\u0441\u0430 (LFI/Path Traversal).",
-          "metadata": {},
-          "severity": "CRITICAL",
-          "fingerprint": "requires login",
-          "lines": "requires login",
-          "validation_state": "NO_VALIDATOR",
-          "engine_kind": "OSS"
-        }
-      },
-      {
-        "check_id": "sast.py-unsafe-pickle-deserialization",
-        "path": "vulnerable-app/app.py",
-        "start": {
-          "line": 79,
-          "col": 15,
-          "offset": 1671
-        },
-        "end": {
-          "line": 79,
-          "col": 48,
-          "offset": 1704
-        },
-        "extra": {
-          "message": "\u041d\u0435\u0431\u0435\u0437\u043e\u043f\u0430\u0441\u043d\u0430\u044f \u0434\u0435\u0441\u0435\u0440\u0438\u0430\u043b\u0438\u0437\u0430\u0446\u0438\u044f \u0447\u0435\u0440\u0435\u0437 pickle.loads.",
-          "metadata": {},
-          "severity": "CRITICAL",
-          "fingerprint": "requires login",
-          "lines": "requires login",
-          "validation_state": "NO_VALIDATOR",
-          "engine_kind": "OSS"
-        }
-      },
-      {
-        "check_id": "sast.py-eval-user-input",
-        "path": "vulnerable-app/app.py",
-        "start": {
-          "line": 88,
-          "col": 14,
-          "offset": 1909
-        },
-        "end": {
-          "line": 88,
-          "col": 24,
-          "offset": 1919
-        },
-        "extra": {
-          "message": "\u041e\u043f\u0430\u0441\u043d\u043e\u0435 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u0435 eval \u043d\u0430 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u0441\u043a\u043e\u043c \u0432\u0432\u043e\u0434\u0435.",
-          "metadata": {},
-          "severity": "HIGH",
-          "fingerprint": "requires login",
-          "lines": "requires login",
-          "validation_state": "NO_VALIDATOR",
-          "engine_kind": "OSS"
-        }
-      }
+    "findings_count": 0,
+    "results": [],
+    "errors_count": 0,
+    "scanned": [
+      "vulnerable-app/app.py",
+      "vulnerable-app/config.yaml"
     ]
   },
   "checkov": {
-    "passed": 50,
-    "failed": 2,
-    "failed_checks": [
-      {
-        "check_id": "CKV_DOCKER_2",
-        "bc_check_id": null,
-        "check_name": "Ensure that HEALTHCHECK instructions have been added to container images",
-        "check_result": {
-          "result": "FAILED",
-          "results_configuration": null
-        },
-        "code_block": null,
-        "file_path": "vulnerable-app/Dockerfile",
-        "file_abs_path": "/home/kali/Desktop/AppSec/lab07/vulnerable-app/Dockerfile",
-        "repo_file_path": "/vulnerable-app/Dockerfile",
-        "file_line_range": [
-          1,
-          18
-        ],
-        "resource": "vulnerable-app/Dockerfile.",
-        "evaluations": null,
-        "check_class": "checkov.dockerfile.checks.HealthcheckExists",
-        "fixed_definition": null,
-        "entity_tags": null,
-        "caller_file_path": null,
-        "caller_file_line_range": null,
-        "resource_address": null,
-        "severity": null,
-        "bc_category": null,
-        "benchmarks": null,
-        "description": null,
-        "short_description": null,
-        "vulnerability_details": null,
-        "connected_node": null,
-        "guideline": null,
-        "details": [],
-        "check_len": null,
-        "definition_context_file_path": null
-      },
-      {
-        "check_id": "CKV_DOCKER_3",
-        "bc_check_id": null,
-        "check_name": "Ensure that a user for the container has been created",
-        "check_result": {
-          "result": "FAILED",
-          "results_configuration": null
-        },
-        "code_block": null,
-        "file_path": "vulnerable-app/Dockerfile",
-        "file_abs_path": "/home/kali/Desktop/AppSec/lab07/vulnerable-app/Dockerfile",
-        "repo_file_path": "/vulnerable-app/Dockerfile",
-        "file_line_range": [
-          1,
-          18
-        ],
-        "resource": "vulnerable-app/Dockerfile.",
-        "evaluations": null,
-        "check_class": "checkov.dockerfile.checks.UserExists",
-        "fixed_definition": null,
-        "entity_tags": null,
-        "caller_file_path": null,
-        "caller_file_line_range": null,
-        "resource_address": null,
-        "severity": null,
-        "bc_category": null,
-        "benchmarks": null,
-        "description": null,
-        "short_description": null,
-        "vulnerability_details": null,
-        "connected_node": null,
-        "guideline": null,
-        "details": [],
-        "check_len": null,
-        "definition_context_file_path": null
-      }
-    ]
+    "passed": 70,
+    "failed": 0,
+    "skipped": 0,
+    "parsing_errors": 0,
+    "failed_checks": []
   },
   "dependency_check": {
     "dependencies_count": 30,
+    "findings_count": 76,
+    "unique_vulnerabilities_count": 76,
     "dependencies": [
       {
         "isVirtual": true,
@@ -7961,11 +7781,10 @@
             "confidence": "LOW"
           }
         ],
-        "vulnerabilities": [
+        "suppressedVulnerabilities": [
           {
             "source": "NVD",
             "name": "CVE-2018-1000873",
-            "severity": "MEDIUM",
             "cvssv2": {
               "score": 4.3,
               "accessVector": "NETWORK",
@@ -7975,10 +7794,7 @@
               "integrityImpact": "NONE",
               "availabilityImpact": "PARTIAL",
               "severity": "MEDIUM",
-              "version": "2.0",
-              "exploitabilityScore": "8.6",
-              "impactScore": "2.9",
-              "userInteractionRequired": "true"
+              "version": "2.0"
             },
             "cvssv3": {
               "baseScore": 6.5,
@@ -7991,15 +7807,13 @@
               "integrityImpact": "NONE",
               "availabilityImpact": "HIGH",
               "baseSeverity": "MEDIUM",
-              "exploitabilityScore": "2.8",
-              "impactScore": "3.6",
               "version": "3.1"
             },
             "cwes": [
               "CWE-20"
             ],
             "description": "Fasterxml Jackson version Before 2.9.8 contains a CWE-20: Improper Input Validation vulnerability in Jackson-Modules-Java8 that can result in Causes a denial-of-service (DoS). This attack appear to be exploitable via The victim deserializes malicious input, specifically very large values in the nanoseconds field of a time value. This vulnerability appears to have been fixed in 2.9.8.",
-            "notes": "",
+            "notes": "False positive for jackson-annotations:2.4.0.\nCVE-2018-1000873 affects InstantDeserializer and DurationDeserializer\nin jackson-datatype-jsr310, not jackson-annotations.\nReference: https://github.com/FasterXML/jackson-modules-java8/issues/90\nScope: this exact artifact SHA-1 and this CVE only.",
             "references": [
               {
                 "source": "af854a3a-2127-422b-91ae-364da2661108",
@@ -8532,11 +8346,10 @@
             "confidence": "LOW"
           }
         ],
-        "vulnerabilities": [
+        "suppressedVulnerabilities": [
           {
             "source": "NVD",
             "name": "CVE-2018-1000873",
-            "severity": "MEDIUM",
             "cvssv2": {
               "score": 4.3,
               "accessVector": "NETWORK",
@@ -8546,10 +8359,7 @@
               "integrityImpact": "NONE",
               "availabilityImpact": "PARTIAL",
               "severity": "MEDIUM",
-              "version": "2.0",
-              "exploitabilityScore": "8.6",
-              "impactScore": "2.9",
-              "userInteractionRequired": "true"
+              "version": "2.0"
             },
             "cvssv3": {
               "baseScore": 6.5,
@@ -8562,15 +8372,13 @@
               "integrityImpact": "NONE",
               "availabilityImpact": "HIGH",
               "baseSeverity": "MEDIUM",
-              "exploitabilityScore": "2.8",
-              "impactScore": "3.6",
               "version": "3.1"
             },
             "cwes": [
               "CWE-20"
             ],
             "description": "Fasterxml Jackson version Before 2.9.8 contains a CWE-20: Improper Input Validation vulnerability in Jackson-Modules-Java8 that can result in Causes a denial-of-service (DoS). This attack appear to be exploitable via The victim deserializes malicious input, specifically very large values in the nanoseconds field of a time value. This vulnerability appears to have been fixed in 2.9.8.",
-            "notes": "",
+            "notes": "False positive for jackson-core-2.4.6.jar. CVE-2018-1000873 affects InstantDeserializer and DurationDeserializer in jackson-datatype-jsr310. These classes are absent from this JAR. Scope: this exact SHA-1 and this CVE only.",
             "references": [
               {
                 "source": "af854a3a-2127-422b-91ae-364da2661108",
@@ -31946,253 +31754,6 @@
           },
           {
             "source": "NVD",
-            "name": "CVE-2018-1000873",
-            "severity": "MEDIUM",
-            "cvssv2": {
-              "score": 4.3,
-              "accessVector": "NETWORK",
-              "accessComplexity": "MEDIUM",
-              "authenticationr": "NONE",
-              "confidentialityImpact": "NONE",
-              "integrityImpact": "NONE",
-              "availabilityImpact": "PARTIAL",
-              "severity": "MEDIUM",
-              "version": "2.0",
-              "exploitabilityScore": "8.6",
-              "impactScore": "2.9",
-              "userInteractionRequired": "true"
-            },
-            "cvssv3": {
-              "baseScore": 6.5,
-              "attackVector": "NETWORK",
-              "attackComplexity": "LOW",
-              "privilegesRequired": "NONE",
-              "userInteraction": "REQUIRED",
-              "scope": "UNCHANGED",
-              "confidentialityImpact": "NONE",
-              "integrityImpact": "NONE",
-              "availabilityImpact": "HIGH",
-              "baseSeverity": "MEDIUM",
-              "exploitabilityScore": "2.8",
-              "impactScore": "3.6",
-              "version": "3.1"
-            },
-            "cwes": [
-              "CWE-20"
-            ],
-            "description": "Fasterxml Jackson version Before 2.9.8 contains a CWE-20: Improper Input Validation vulnerability in Jackson-Modules-Java8 that can result in Causes a denial-of-service (DoS). This attack appear to be exploitable via The victim deserializes malicious input, specifically very large values in the nanoseconds field of a time value. This vulnerability appears to have been fixed in 2.9.8.",
-            "notes": "",
-            "references": [
-              {
-                "source": "af854a3a-2127-422b-91ae-364da2661108",
-                "url": "https://lists.apache.org/thread.html/bcce5a9c532b386c68dab2f6b3ce8b0cc9b950ec551766e76391caa3%40%3Ccommits.nifi.apache.org%3E"
-              },
-              {
-                "source": "af854a3a-2127-422b-91ae-364da2661108",
-                "url": "https://lists.apache.org/thread.html/rca37935d661f4689cb4119f1b3b224413b22be161b678e6e6ce0c69b%40%3Ccommits.nifi.apache.org%3E"
-              },
-              {
-                "source": "af854a3a-2127-422b-91ae-364da2661108",
-                "url": "https://lists.apache.org/thread.html/519eb0fd45642dcecd9ff74cb3e71c20a4753f7d82e2f07864b5108f%40%3Cdev.drill.apache.org%3E"
-              },
-              {
-                "source": "cve@mitre.org",
-                "url": "https://github.com/FasterXML/jackson-modules-java8/issues/90",
-                "name": "EXPLOIT,PATCH,THIRD_PARTY_ADVISORY"
-              },
-              {
-                "source": "cve@mitre.org",
-                "url": "https://www.oracle.com/technetwork/security-advisory/cpujul2019-5072835.html",
-                "name": "THIRD_PARTY_ADVISORY"
-              },
-              {
-                "source": "cve@mitre.org",
-                "url": "https://lists.apache.org/thread.html/bcce5a9c532b386c68dab2f6b3ce8b0cc9b950ec551766e76391caa3%40%3Ccommits.nifi.apache.org%3E"
-              },
-              {
-                "source": "cve@mitre.org",
-                "url": "https://lists.apache.org/thread.html/b0656d359c7d40ec9f39c8cc61bca66802ef9a2a12ee199f5b0c1442%40%3Cdev.drill.apache.org%3E"
-              },
-              {
-                "source": "cve@mitre.org",
-                "url": "https://www.oracle.com/security-alerts/cpuoct2020.html",
-                "name": "THIRD_PARTY_ADVISORY"
-              },
-              {
-                "source": "af854a3a-2127-422b-91ae-364da2661108",
-                "url": "https://github.com/FasterXML/jackson-modules-java8/pull/87",
-                "name": "PATCH,THIRD_PARTY_ADVISORY"
-              },
-              {
-                "source": "cve@mitre.org",
-                "url": "https://www.oracle.com/technetwork/security-advisory/cpuoct2019-5072832.html",
-                "name": "THIRD_PARTY_ADVISORY"
-              },
-              {
-                "source": "af854a3a-2127-422b-91ae-364da2661108",
-                "url": "https://lists.apache.org/thread.html/f9bc3e55f4e28d1dcd1a69aae6d53e609a758e34d2869b4d798e13cc%40%3Cissues.drill.apache.org%3E"
-              },
-              {
-                "source": "af854a3a-2127-422b-91ae-364da2661108",
-                "url": "https://lists.apache.org/thread.html/b0656d359c7d40ec9f39c8cc61bca66802ef9a2a12ee199f5b0c1442%40%3Cdev.drill.apache.org%3E"
-              },
-              {
-                "source": "cve@mitre.org",
-                "url": "https://lists.apache.org/thread.html/f9bc3e55f4e28d1dcd1a69aae6d53e609a758e34d2869b4d798e13cc%40%3Cissues.drill.apache.org%3E"
-              },
-              {
-                "source": "af854a3a-2127-422b-91ae-364da2661108",
-                "url": "https://www.oracle.com/technetwork/security-advisory/cpuoct2019-5072832.html",
-                "name": "THIRD_PARTY_ADVISORY"
-              },
-              {
-                "source": "cve@mitre.org",
-                "url": "https://github.com/FasterXML/jackson-modules-java8/pull/87",
-                "name": "PATCH,THIRD_PARTY_ADVISORY"
-              },
-              {
-                "source": "af854a3a-2127-422b-91ae-364da2661108",
-                "url": "https://www.oracle.com/technetwork/security-advisory/cpujul2019-5072835.html",
-                "name": "THIRD_PARTY_ADVISORY"
-              },
-              {
-                "source": "cve@mitre.org",
-                "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1665601",
-                "name": "ISSUE_TRACKING,THIRD_PARTY_ADVISORY"
-              },
-              {
-                "source": "af854a3a-2127-422b-91ae-364da2661108",
-                "url": "https://www.oracle.com/security-alerts/cpuoct2020.html",
-                "name": "THIRD_PARTY_ADVISORY"
-              },
-              {
-                "source": "af854a3a-2127-422b-91ae-364da2661108",
-                "url": "https://github.com/FasterXML/jackson-modules-java8/issues/90",
-                "name": "EXPLOIT,PATCH,THIRD_PARTY_ADVISORY"
-              },
-              {
-                "source": "cve@mitre.org",
-                "url": "https://www.oracle.com/security-alerts/cpuapr2020.html",
-                "name": "THIRD_PARTY_ADVISORY"
-              },
-              {
-                "source": "af854a3a-2127-422b-91ae-364da2661108",
-                "url": "https://lists.apache.org/thread.html/ff8dcfe29377088ab655fda9d585dccd5b1f07fabd94ae84fd60a7f8%40%3Ccommits.pulsar.apache.org%3E"
-              },
-              {
-                "source": "af854a3a-2127-422b-91ae-364da2661108",
-                "url": "https://security.netapp.com/advisory/ntap-20200904-0004/",
-                "name": "THIRD_PARTY_ADVISORY"
-              },
-              {
-                "source": "cve@mitre.org",
-                "url": "https://lists.apache.org/thread.html/519eb0fd45642dcecd9ff74cb3e71c20a4753f7d82e2f07864b5108f%40%3Cdev.drill.apache.org%3E"
-              },
-              {
-                "source": "cve@mitre.org",
-                "url": "https://lists.apache.org/thread.html/rca37935d661f4689cb4119f1b3b224413b22be161b678e6e6ce0c69b%40%3Ccommits.nifi.apache.org%3E"
-              },
-              {
-                "source": "af854a3a-2127-422b-91ae-364da2661108",
-                "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1665601",
-                "name": "ISSUE_TRACKING,THIRD_PARTY_ADVISORY"
-              },
-              {
-                "source": "af854a3a-2127-422b-91ae-364da2661108",
-                "url": "https://www.oracle.com/security-alerts/cpuapr2020.html",
-                "name": "THIRD_PARTY_ADVISORY"
-              },
-              {
-                "source": "cve@mitre.org",
-                "url": "https://lists.apache.org/thread.html/ff8dcfe29377088ab655fda9d585dccd5b1f07fabd94ae84fd60a7f8%40%3Ccommits.pulsar.apache.org%3E"
-              },
-              {
-                "source": "cve@mitre.org",
-                "url": "https://security.netapp.com/advisory/ntap-20200904-0004/",
-                "name": "THIRD_PARTY_ADVISORY"
-              }
-            ],
-            "vulnerableSoftware": [
-              {
-                "software": {
-                  "id": "cpe:2.3:a:fasterxml:jackson-modules-java8:*:*:*:*:*:*:*:*",
-                  "vulnerabilityIdMatched": "true",
-                  "versionEndExcluding": "2.9.8"
-                }
-              },
-              {
-                "software": {
-                  "id": "cpe:2.3:a:netapp:active_iq_unified_manager:*:*:*:*:*:linux:*:*",
-                  "versionStartIncluding": "7.3"
-                }
-              },
-              {
-                "software": {
-                  "id": "cpe:2.3:a:netapp:active_iq_unified_manager:*:*:*:*:*:vmware_vsphere:*:*",
-                  "versionStartIncluding": "9.5"
-                }
-              },
-              {
-                "software": {
-                  "id": "cpe:2.3:a:netapp:active_iq_unified_manager:*:*:*:*:*:windows:*:*",
-                  "versionStartIncluding": "7.3"
-                }
-              },
-              {
-                "software": {
-                  "id": "cpe:2.3:a:oracle:clusterware:12.1.0.2.0:*:*:*:*:*:*:*"
-                }
-              },
-              {
-                "software": {
-                  "id": "cpe:2.3:a:oracle:database_server:18c:*:*:*:*:*:*:*"
-                }
-              },
-              {
-                "software": {
-                  "id": "cpe:2.3:a:oracle:database_server:19c:*:*:*:*:*:*:*"
-                }
-              },
-              {
-                "software": {
-                  "id": "cpe:2.3:a:oracle:database_server:12.1.0.2:*:*:*:*:*:*:*"
-                }
-              },
-              {
-                "software": {
-                  "id": "cpe:2.3:a:oracle:database_server:12.2.0.1:*:*:*:*:*:*:*"
-                }
-              },
-              {
-                "software": {
-                  "id": "cpe:2.3:a:oracle:global_lifecycle_management_opatch:*:*:*:*:*:*:*:*",
-                  "versionEndExcluding": "11.2.0.3.23"
-                }
-              },
-              {
-                "software": {
-                  "id": "cpe:2.3:a:oracle:global_lifecycle_management_opatch:*:*:*:*:*:*:*:*",
-                  "versionStartIncluding": "12.2.0.1.0",
-                  "versionEndExcluding": "12.2.0.1.19"
-                }
-              },
-              {
-                "software": {
-                  "id": "cpe:2.3:a:oracle:global_lifecycle_management_opatch:*:*:*:*:*:*:*:*",
-                  "versionStartIncluding": "13.9.4.0.0",
-                  "versionEndExcluding": "13.9.4.2.1"
-                }
-              },
-              {
-                "software": {
-                  "id": "cpe:2.3:a:oracle:nosql_database:*:*:*:*:*:*:*:*",
-                  "versionEndExcluding": "19.3.12"
-                }
-              }
-            ]
-          },
-          {
-            "source": "NVD",
             "name": "CVE-2019-12384",
             "severity": "MEDIUM",
             "cvssv2": {
@@ -33335,6 +32896,249 @@
                   "id": "cpe:2.3:a:fasterxml:jackson-databind:*:*:*:*:*:*:*:*",
                   "vulnerabilityIdMatched": "true",
                   "versionEndExcluding": "2.16.0"
+                }
+              }
+            ]
+          }
+        ],
+        "suppressedVulnerabilities": [
+          {
+            "source": "NVD",
+            "name": "CVE-2018-1000873",
+            "cvssv2": {
+              "score": 4.3,
+              "accessVector": "NETWORK",
+              "accessComplexity": "MEDIUM",
+              "authenticationr": "NONE",
+              "confidentialityImpact": "NONE",
+              "integrityImpact": "NONE",
+              "availabilityImpact": "PARTIAL",
+              "severity": "MEDIUM",
+              "version": "2.0"
+            },
+            "cvssv3": {
+              "baseScore": 6.5,
+              "attackVector": "NETWORK",
+              "attackComplexity": "LOW",
+              "privilegesRequired": "NONE",
+              "userInteraction": "REQUIRED",
+              "scope": "UNCHANGED",
+              "confidentialityImpact": "NONE",
+              "integrityImpact": "NONE",
+              "availabilityImpact": "HIGH",
+              "baseSeverity": "MEDIUM",
+              "version": "3.1"
+            },
+            "cwes": [
+              "CWE-20"
+            ],
+            "description": "Fasterxml Jackson version Before 2.9.8 contains a CWE-20: Improper Input Validation vulnerability in Jackson-Modules-Java8 that can result in Causes a denial-of-service (DoS). This attack appear to be exploitable via The victim deserializes malicious input, specifically very large values in the nanoseconds field of a time value. This vulnerability appears to have been fixed in 2.9.8.",
+            "notes": "False positive for jackson-core-2.4.6.jar. CVE-2018-1000873 affects InstantDeserializer and DurationDeserializer in jackson-datatype-jsr310. These classes are absent from this JAR. Scope: this exact SHA-1 and this CVE only.",
+            "references": [
+              {
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "url": "https://lists.apache.org/thread.html/bcce5a9c532b386c68dab2f6b3ce8b0cc9b950ec551766e76391caa3%40%3Ccommits.nifi.apache.org%3E"
+              },
+              {
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "url": "https://lists.apache.org/thread.html/rca37935d661f4689cb4119f1b3b224413b22be161b678e6e6ce0c69b%40%3Ccommits.nifi.apache.org%3E"
+              },
+              {
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "url": "https://lists.apache.org/thread.html/519eb0fd45642dcecd9ff74cb3e71c20a4753f7d82e2f07864b5108f%40%3Cdev.drill.apache.org%3E"
+              },
+              {
+                "source": "cve@mitre.org",
+                "url": "https://github.com/FasterXML/jackson-modules-java8/issues/90",
+                "name": "EXPLOIT,PATCH,THIRD_PARTY_ADVISORY"
+              },
+              {
+                "source": "cve@mitre.org",
+                "url": "https://www.oracle.com/technetwork/security-advisory/cpujul2019-5072835.html",
+                "name": "THIRD_PARTY_ADVISORY"
+              },
+              {
+                "source": "cve@mitre.org",
+                "url": "https://lists.apache.org/thread.html/bcce5a9c532b386c68dab2f6b3ce8b0cc9b950ec551766e76391caa3%40%3Ccommits.nifi.apache.org%3E"
+              },
+              {
+                "source": "cve@mitre.org",
+                "url": "https://lists.apache.org/thread.html/b0656d359c7d40ec9f39c8cc61bca66802ef9a2a12ee199f5b0c1442%40%3Cdev.drill.apache.org%3E"
+              },
+              {
+                "source": "cve@mitre.org",
+                "url": "https://www.oracle.com/security-alerts/cpuoct2020.html",
+                "name": "THIRD_PARTY_ADVISORY"
+              },
+              {
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "url": "https://github.com/FasterXML/jackson-modules-java8/pull/87",
+                "name": "PATCH,THIRD_PARTY_ADVISORY"
+              },
+              {
+                "source": "cve@mitre.org",
+                "url": "https://www.oracle.com/technetwork/security-advisory/cpuoct2019-5072832.html",
+                "name": "THIRD_PARTY_ADVISORY"
+              },
+              {
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "url": "https://lists.apache.org/thread.html/f9bc3e55f4e28d1dcd1a69aae6d53e609a758e34d2869b4d798e13cc%40%3Cissues.drill.apache.org%3E"
+              },
+              {
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "url": "https://lists.apache.org/thread.html/b0656d359c7d40ec9f39c8cc61bca66802ef9a2a12ee199f5b0c1442%40%3Cdev.drill.apache.org%3E"
+              },
+              {
+                "source": "cve@mitre.org",
+                "url": "https://lists.apache.org/thread.html/f9bc3e55f4e28d1dcd1a69aae6d53e609a758e34d2869b4d798e13cc%40%3Cissues.drill.apache.org%3E"
+              },
+              {
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "url": "https://www.oracle.com/technetwork/security-advisory/cpuoct2019-5072832.html",
+                "name": "THIRD_PARTY_ADVISORY"
+              },
+              {
+                "source": "cve@mitre.org",
+                "url": "https://github.com/FasterXML/jackson-modules-java8/pull/87",
+                "name": "PATCH,THIRD_PARTY_ADVISORY"
+              },
+              {
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "url": "https://www.oracle.com/technetwork/security-advisory/cpujul2019-5072835.html",
+                "name": "THIRD_PARTY_ADVISORY"
+              },
+              {
+                "source": "cve@mitre.org",
+                "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1665601",
+                "name": "ISSUE_TRACKING,THIRD_PARTY_ADVISORY"
+              },
+              {
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "url": "https://www.oracle.com/security-alerts/cpuoct2020.html",
+                "name": "THIRD_PARTY_ADVISORY"
+              },
+              {
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "url": "https://github.com/FasterXML/jackson-modules-java8/issues/90",
+                "name": "EXPLOIT,PATCH,THIRD_PARTY_ADVISORY"
+              },
+              {
+                "source": "cve@mitre.org",
+                "url": "https://www.oracle.com/security-alerts/cpuapr2020.html",
+                "name": "THIRD_PARTY_ADVISORY"
+              },
+              {
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "url": "https://lists.apache.org/thread.html/ff8dcfe29377088ab655fda9d585dccd5b1f07fabd94ae84fd60a7f8%40%3Ccommits.pulsar.apache.org%3E"
+              },
+              {
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "url": "https://security.netapp.com/advisory/ntap-20200904-0004/",
+                "name": "THIRD_PARTY_ADVISORY"
+              },
+              {
+                "source": "cve@mitre.org",
+                "url": "https://lists.apache.org/thread.html/519eb0fd45642dcecd9ff74cb3e71c20a4753f7d82e2f07864b5108f%40%3Cdev.drill.apache.org%3E"
+              },
+              {
+                "source": "cve@mitre.org",
+                "url": "https://lists.apache.org/thread.html/rca37935d661f4689cb4119f1b3b224413b22be161b678e6e6ce0c69b%40%3Ccommits.nifi.apache.org%3E"
+              },
+              {
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1665601",
+                "name": "ISSUE_TRACKING,THIRD_PARTY_ADVISORY"
+              },
+              {
+                "source": "af854a3a-2127-422b-91ae-364da2661108",
+                "url": "https://www.oracle.com/security-alerts/cpuapr2020.html",
+                "name": "THIRD_PARTY_ADVISORY"
+              },
+              {
+                "source": "cve@mitre.org",
+                "url": "https://lists.apache.org/thread.html/ff8dcfe29377088ab655fda9d585dccd5b1f07fabd94ae84fd60a7f8%40%3Ccommits.pulsar.apache.org%3E"
+              },
+              {
+                "source": "cve@mitre.org",
+                "url": "https://security.netapp.com/advisory/ntap-20200904-0004/",
+                "name": "THIRD_PARTY_ADVISORY"
+              }
+            ],
+            "vulnerableSoftware": [
+              {
+                "software": {
+                  "id": "cpe:2.3:a:fasterxml:jackson-modules-java8:*:*:*:*:*:*:*:*",
+                  "vulnerabilityIdMatched": "true",
+                  "versionEndExcluding": "2.9.8"
+                }
+              },
+              {
+                "software": {
+                  "id": "cpe:2.3:a:netapp:active_iq_unified_manager:*:*:*:*:*:linux:*:*",
+                  "versionStartIncluding": "7.3"
+                }
+              },
+              {
+                "software": {
+                  "id": "cpe:2.3:a:netapp:active_iq_unified_manager:*:*:*:*:*:vmware_vsphere:*:*",
+                  "versionStartIncluding": "9.5"
+                }
+              },
+              {
+                "software": {
+                  "id": "cpe:2.3:a:netapp:active_iq_unified_manager:*:*:*:*:*:windows:*:*",
+                  "versionStartIncluding": "7.3"
+                }
+              },
+              {
+                "software": {
+                  "id": "cpe:2.3:a:oracle:clusterware:12.1.0.2.0:*:*:*:*:*:*:*"
+                }
+              },
+              {
+                "software": {
+                  "id": "cpe:2.3:a:oracle:database_server:18c:*:*:*:*:*:*:*"
+                }
+              },
+              {
+                "software": {
+                  "id": "cpe:2.3:a:oracle:database_server:19c:*:*:*:*:*:*:*"
+                }
+              },
+              {
+                "software": {
+                  "id": "cpe:2.3:a:oracle:database_server:12.1.0.2:*:*:*:*:*:*:*"
+                }
+              },
+              {
+                "software": {
+                  "id": "cpe:2.3:a:oracle:database_server:12.2.0.1:*:*:*:*:*:*:*"
+                }
+              },
+              {
+                "software": {
+                  "id": "cpe:2.3:a:oracle:global_lifecycle_management_opatch:*:*:*:*:*:*:*:*",
+                  "versionEndExcluding": "11.2.0.3.23"
+                }
+              },
+              {
+                "software": {
+                  "id": "cpe:2.3:a:oracle:global_lifecycle_management_opatch:*:*:*:*:*:*:*:*",
+                  "versionStartIncluding": "12.2.0.1.0",
+                  "versionEndExcluding": "12.2.0.1.19"
+                }
+              },
+              {
+                "software": {
+                  "id": "cpe:2.3:a:oracle:global_lifecycle_management_opatch:*:*:*:*:*:*:*:*",
+                  "versionStartIncluding": "13.9.4.0.0",
+                  "versionEndExcluding": "13.9.4.2.1"
+                }
+              },
+              {
+                "software": {
+                  "id": "cpe:2.3:a:oracle:nosql_database:*:*:*:*:*:*:*:*",
+                  "versionEndExcluding": "19.3.12"
                 }
               }
             ]
@@ -36556,7 +36360,7 @@
               "CWE-863",
               "CWE-347"
             ],
-            "description": "PyJWT is a JSON Web Token implementation in Python. Prior to 2.12.0, PyJWT does not validate the crit (Critical) Header Parameter defined in RFC 7515 \u00a74.1.11. When a JWS token contains a crit array listing extensions that PyJWT does not understand, the library accepts the token instead of rejecting it. This violates the MUST requirement in the RFC. This vulnerability is fixed in 2.12.0.",
+            "description": "PyJWT is a JSON Web Token implementation in Python. Prior to 2.12.0, PyJWT does not validate the crit (Critical) Header Parameter defined in RFC 7515 §4.1.11. When a JWS token contains a crit array listing extensions that PyJWT does not understand, the library accepts the token instead of rejecting it. This violates the MUST requirement in the RFC. This vulnerability is fixed in 2.12.0.",
             "notes": "",
             "references": [
               {

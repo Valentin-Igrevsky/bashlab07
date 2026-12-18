@@ -1,162 +1,94 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-OUT_DIR="${ROOT_DIR}/sca/unified-reports"
 
-export ROOT_DIR OUT_DIR
-
-mkdir -p "${OUT_DIR}"
-
-echo "Generating unified security reports..."
-
-# Объединение JSON отчетов
-if [ -f "${ROOT_DIR}/sast/semgrep-report.json" ] && [ -f "${ROOT_DIR}/sast/checkov-report.json" ]; then
-    python3 << 'PYTHON_EOF'
-import json
+python3 - "$ROOT_DIR" <<'PY'
 import csv
-import os
-from datetime import datetime
+import html
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
 
-root = os.environ.get('ROOT_DIR', '.')
-out_dir = os.environ.get('OUT_DIR', './unified-reports')
+root = Path(sys.argv[1])
+out = root / 'sca/unified-reports'
+out.mkdir(parents=True, exist_ok=True)
 
-# Чтение отчетов
-semgrep_data = {}
-checkov_data = {}
-dependency_check_data = {}
+def load(relative):
+    path = root / relative
+    if not path.is_file():
+        raise SystemExit(f'Missing report (expected a file): {path}')
+    with path.open(encoding='utf-8') as stream:
+        data = json.load(stream)
+    if not isinstance(data, dict):
+        raise SystemExit(f'Expected a JSON object: {path}')
+    return data
 
-if os.path.exists(f"{root}/sast/semgrep-report.json"):
-    with open(f"{root}/sast/semgrep-report.json") as f:
-        semgrep_data = json.load(f)
+sg = load('sast/semgrep-report.json')
+ck = load('sast/checkov-report.json')
+dc = load('sca/dependency-check-report/dependency-check-report.json')
+if sg.get('errors'):
+    raise SystemExit('Semgrep reported errors; inspect sast/semgrep-report.json')
+if not sg.get('paths', {}).get('scanned'):
+    raise SystemExit('Semgrep scanned no files')
+if ck.get('summary', {}).get('parsing_errors', 0) or ck.get('results', {}).get('parsing_errors'):
+    raise SystemExit('Checkov reported parsing errors')
+summary = ck.get('summary', {})
+if sum(summary.get(k, 0) for k in ('passed', 'failed', 'skipped')) == 0:
+    raise SystemExit('Checkov executed no checks')
+if not dc.get('dependencies'):
+    raise SystemExit('Dependency-Check analyzed no dependencies')
 
-if os.path.exists(f"{root}/sast/checkov-report.json"):
-    with open(f"{root}/sast/checkov-report.json") as f:
-        checkov_data = json.load(f)
+findings = []
+for item in sg.get('results', []):
+    extra = item.get('extra', {})
+    findings.append(['Semgrep', item.get('check_id', ''), extra.get('severity') or 'UNSPECIFIED',
+                     item.get('path', ''), item.get('start', {}).get('line', ''), extra.get('message', '')])
+for item in ck.get('results', {}).get('failed_checks', []):
+    lines = item.get('file_line_range') or ['']
+    findings.append(['Checkov', item.get('check_id', ''), item.get('severity') or 'UNSPECIFIED',
+                     item.get('file_path', ''), lines[0], item.get('check_name', '')])
+sca_count = 0
+unique_cves = set()
+for dep in dc.get('dependencies', []):
+    for vuln in dep.get('vulnerabilities', []):
+        sca_count += 1
+        unique_cves.add(vuln.get('name', ''))
+        findings.append(['Dependency-Check', vuln.get('name', ''), vuln.get('severity') or 'UNSPECIFIED',
+                         dep.get('fileName') or dep.get('filePath', ''), '', vuln.get('description', '')])
 
-if os.path.exists(f"{root}/sca/dependency-check-report/dependency-check-report.json"):
-    with open(f"{root}/sca/dependency-check-report/dependency-check-report.json") as f:
-        dependency_check_data = json.load(f)
-
-# Объединенный отчет
 unified = {
-    "timestamp": datetime.now().isoformat(),
-    "semgrep": {
-        "findings_count": len(semgrep_data.get("results", [])),
-        "results": semgrep_data.get("results", [])
-    },
-    "checkov": {
-        "passed": checkov_data.get("summary", {}).get("passed", 0),
-        "failed": checkov_data.get("summary", {}).get("failed", 0),
-        "failed_checks": checkov_data.get("results", {}).get("failed_checks", [])
-    },
-    "dependency_check": {
-        "dependencies_count": len(dependency_check_data.get("dependencies", [])),
-        "dependencies": dependency_check_data.get("dependencies", [])
-    }
+    'timestamp': datetime.now(timezone.utc).isoformat(),
+    'semgrep': {'findings_count': len(sg.get('results', [])), 'results': sg.get('results', []),
+                'errors_count': len(sg.get('errors', [])), 'scanned': sg.get('paths', {}).get('scanned', [])},
+    'checkov': {'passed': summary.get('passed', 0), 'failed': summary.get('failed', 0),
+                'skipped': summary.get('skipped', 0), 'parsing_errors': summary.get('parsing_errors', 0),
+                'failed_checks': ck.get('results', {}).get('failed_checks', [])},
+    'dependency_check': {'dependencies_count': len(dc['dependencies']), 'findings_count': sca_count,
+                         'unique_vulnerabilities_count': len(unique_cves), 'dependencies': dc['dependencies']},
 }
-
-# Сохранение JSON
-with open(f"{out_dir}/unified-report.json", "w") as f:
-    json.dump(unified, f, indent=2)
-
-print(f"✓ Unified JSON report: {out_dir}/unified-report.json")
-
-# CSV отчет
-with open(f"{out_dir}/unified-report.csv", "w", newline="") as f:
-    writer = csv.writer(f)
-    writer.writerow(["Tool", "Type", "Severity", "File", "Line", "Description"])
-    
-    # Semgrep findings
-    for r in semgrep_data.get("results", []):
-        writer.writerow([
-            "Semgrep",
-            r.get("check_id", ""),
-            r.get("extra", {}).get("severity", ""),
-            r.get("path", ""),
-            r.get("start", {}).get("line", ""),
-            r.get("extra", {}).get("message", "")
-        ])
-    
-    # Checkov findings
-    for c in checkov_data.get("results", {}).get("failed_checks", []):
-        writer.writerow([
-            "Checkov",
-            c.get("check_id", ""),
-            c.get("severity", ""),
-            c.get("file_path", ""),
-            str(c.get("file_line_range", [0, 0])[0]) if c.get("file_line_range") else "",
-            c.get("check_name", "")
-        ])
-    
-    # Dependency-Check findings
-    for dep in dependency_check_data.get("dependencies", []):
-        for vuln in dep.get("vulnerabilities", []):
-            writer.writerow([
-                "Dependency-Check",
-                vuln.get("name", ""),
-                vuln.get("severity", ""),
-                dep.get("filePath", ""),
-                "",
-                vuln.get("description", "")[:100]
-            ])
-
-print(f"✓ Unified CSV report: {out_dir}/unified-report.csv")
-
-# HTML отчет (простой)
-html_content = f"""<!DOCTYPE html>
-<html>
-<head>
-    <title>Unified Security Report</title>
-    <style>
-        body {{ font-family: Arial, sans-serif; margin: 20px; }}
-        h1 {{ color: #333; }}
-        .summary {{ background: #f5f5f5; padding: 15px; margin: 20px 0; }}
-        .finding {{ border-left: 4px solid #ff6b6b; padding: 10px; margin: 10px 0; background: #fff; }}
-        .critical {{ border-color: #d32f2f; }}
-        .high {{ border-color: #f57c00; }}
-        .medium {{ border-color: #fbc02d; }}
-        .low {{ border-color: #388e3c; }}
-    </style>
-</head>
-<body>
-    <h1>Unified Security Report</h1>
-    <div class="summary">
-        <h2>Summary</h2>
-        <p><strong>Semgrep Findings:</strong> {unified["semgrep"]["findings_count"]}</p>
-        <p><strong>Checkov Failed:</strong> {unified["checkov"]["failed"]}</p>
-        <p><strong>Dependency-Check Dependencies:</strong> {unified["dependency_check"]["dependencies_count"]}</p>
-    </div>
-    <h2>Findings</h2>
-"""
-
-for r in semgrep_data.get("results", []):
-    severity = r.get("extra", {}).get("severity", "UNKNOWN").lower()
-    html_content += f"""
-    <div class="finding {severity}">
-        <strong>[Semgrep]</strong> {r.get("check_id", "")} - {r.get("extra", {}).get("message", "")}<br>
-        <small>{r.get("path", "")}:{r.get("start", {}).get("line", "")}</small>
-    </div>
-    """
-
-for c in checkov_data.get("results", {}).get("failed_checks", []):
-    html_content += f"""
-    <div class="finding">
-        <strong>[Checkov]</strong> {c.get("check_id", "")} - {c.get("check_name", "")}<br>
-        <small>{c.get("file_path", "")}</small>
-    </div>
-    """
-
-html_content += """
-</body>
-</html>
-"""
-
-with open(f"{out_dir}/unified-report.html", "w") as f:
-    f.write(html_content)
-
-print(f"✓ Unified HTML report: {out_dir}/unified-report.html")
-PYTHON_EOF
-fi
-
-echo "[+] Unified reports generated in: ${OUT_DIR}"
+(out / 'unified-report.json').write_text(json.dumps(unified, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+headers = ['Tool', 'Type / ID', 'Severity', 'File / Component', 'Line', 'Description']
+with (out / 'unified-report.csv').open('w', encoding='utf-8-sig', newline='') as stream:
+    writer = csv.writer(stream)
+    writer.writerow(headers)
+    writer.writerows(findings)
+def esc(value):
+    return html.escape(str(value), quote=True)
+table_head = ''.join(f'<th>{esc(cell)}</th>' for cell in headers)
+table_body = ''.join('<tr>' + ''.join(f'<td>{esc(cell)}</td>' for cell in row) + '</tr>' for row in findings)
+page = f'''<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>Lab07 security report</title>
+<style>body{{font:16px sans-serif;margin:2rem}}table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #ccc;padding:.5rem;text-align:left;vertical-align:top}}td:last-child{{max-width:45rem;overflow-wrap:anywhere}}</style>
+<h1>Lab07 security report</h1>
+<p>Semgrep findings: {unified['semgrep']['findings_count']}; Checkov failed: {unified['checkov']['failed']};
+SCA dependencies: {len(dc['dependencies'])}; SCA findings (component, CVE): {sca_count}; unique vulnerabilities: {len(unique_cves)}.</p>
+<table><thead><tr>{table_head}</tr></thead><tbody>{table_body}</tbody></table></html>'''
+(out / 'unified-report.html').write_text(page, encoding='utf-8')
+print(json.dumps({
+    'semgrep_findings': unified['semgrep']['findings_count'],
+    'checkov_failed': unified['checkov']['failed'],
+    'sca_dependencies': len(dc['dependencies']), 'sca_findings': sca_count,
+    'sca_unique_vulnerabilities': len(unique_cves), 'output': str(out),
+}, ensure_ascii=False, indent=2))
+PY
