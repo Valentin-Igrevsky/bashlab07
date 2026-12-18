@@ -47,6 +47,7 @@ echo "    - ${ROOT_DIR}/sca/lib"
   --project "${PROJECT_NAME}" \
   --out "${OUT_DIR}" \
   --data "${DATA_DIR}" \
+  --suppression "${ROOT_DIR}/sca/suppressions-task11.xml" \
   --noupdate
 
 if command -v jq >/dev/null 2>&1 && [ -f "${OUT_DIR}/dependency-check-report.json" ]; then

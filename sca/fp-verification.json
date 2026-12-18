@@ -1,0 +1,16 @@
+{
+  "components_before": 30,
+  "components_after": 30,
+  "finding_pairs_before": 79,
+  "finding_pairs_after": 78,
+  "removed": [
+    [
+      "jackson-annotations-2.4.0.jar",
+      "d6a66c7a5f01cf500377bd669507a08cfeba882a",
+      "CVE-2018-1000873"
+    ]
+  ],
+  "added": [],
+  "control_groovy_cve_preserved": true,
+  "verification": "PASS"
+}
