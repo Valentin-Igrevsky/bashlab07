@@ -1,0 +1,14 @@
+rules:
+  - id: hardcoded-password
+    languages: [python]
+    severity: HIGH
+    message: "Potential hardcoded secret in variable '$VAR'."
+    patterns:
+      - pattern: $VAR = "..."
+      - metavariable-regex:
+          metavariable: $VAR
+          regex: '(?i)^(?:[a-z0-9]+_)*(?:password|passwd|secret|api_key|token)$'
+    metadata:
+      category: security
+      cwe:
+        - "CWE-798: Use of Hard-coded Credentials"

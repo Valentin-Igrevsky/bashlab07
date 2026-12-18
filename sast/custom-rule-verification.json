@@ -1,0 +1,14 @@
+{
+  "semgrep_version": "1.189.0",
+  "fixture_findings": 3,
+  "fixture_errors": 0,
+  "fixture_scanned": [
+    "sast/custom-rules.py"
+  ],
+  "application_findings": 0,
+  "application_errors": 0,
+  "application_scanned": [
+    "vulnerable-app/app.py"
+  ],
+  "verification": "PASS"
+}
