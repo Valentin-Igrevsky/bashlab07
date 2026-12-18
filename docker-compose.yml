@@ -5,6 +5,5 @@ services:
     ports:
       - "127.0.0.1:8080:8080"
     environment:
-      - FLASK_ENV=development
-      - DEBUG=true
-      - DB_PASSWORD=SuperSecret123
+      - FLASK_ENV=production
+      - DEBUG=false
