@@ -1,0 +1,23 @@
+[
+ {
+  "RuleID": "generic-api-key",
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 388,
+  "EndLine": 388,
+  "StartColumn": 10,
+  "EndColumn": 55,
+  "Match": "API_TOKEN = \"REDACTED\"",
+  "Secret": "REDACTED",
+  "File": "README.md",
+  "SymlinkFile": "",
+  "Commit": "84cd4ce131f6909b9c749adbb27cf40819cf8e25",
+  "Link": "https://github.com/Valentin-Igrevsky/bashlab07/blob/84cd4ce131f6909b9c749adbb27cf40819cf8e25/README.md?plain=1#L388",
+  "Entropy": 3.9056392,
+  "Author": "Valentin Igrevsky",
+  "Email": "valentin.igrevsky@gmail.com",
+  "Date": "2026-12-17T17:30:34Z",
+  "Message": "chore: add lab07 vulnerable app and scanner configs",
+  "Tags": [],
+  "Fingerprint": "84cd4ce131f6909b9c749adbb27cf40819cf8e25:README.md:generic-api-key:388"
+ }
+]

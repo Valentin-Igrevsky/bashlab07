@@ -4,3 +4,6 @@ sca/lib/
 sca/target/
 __pycache__/
 *.pyc
+
+# Working output of the pre-commit hook
+/reports/precommit-last.json
